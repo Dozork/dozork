@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.6 "Hanken Grotesk",sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(44px,8vw,96px)} h2{font-size:clamp(34px,5vw,56px)} h3{font-size:28px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.section{padding:112px 0}
+.section-shell{max-width:1120px;margin:0 auto;padding:112px 24px}
+.dark{background:var(--ink);color:#fff}
+.orange{background:var(--orange)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:start}
+.row{border-top:1px solid var(--line);padding:32px 0}
+.button,.button-orange{display:inline-block;background:var(--ink);color:#fff;padding:13px 28px;font-weight:600;text-decoration:none}
+.button-orange{background:var(--orange);color:var(--ink)}
+pre{margin:0;padding:28px;background:#000;color:#fff;overflow-x:auto;font-size:15px}
+details{border-top:1px solid var(--line);padding:20px 0} summary{cursor:pointer;font-weight:600}
+.nav{background:var(--ink);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,32px);min-height:68px;white-space:nowrap;font-size:clamp(14px,3.8vw,17px)}
+.nav a,.footer a{text-decoration:none;line-height:44px}
+.nav a.active{color:var(--orange)}
+.logo{margin-right:auto;font-size:23px;font-weight:600} .logo span{color:var(--orange)}
+.footer{background:var(--ink);color:#fff;padding:56px 0}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
+.key{width:100%;max-width:560px;display:block;margin:56px auto 0}
+.key .p{animation:p 4s ease-in-out infinite both}
+.key .q{stroke-dasharray:14 200;animation:q 4s linear infinite both}
+.key .ok{animation:ok 4s infinite both}
+@keyframes p{0%,100%{opacity:.25}25%,75%{opacity:1}}
+@keyframes q{0%,30%{stroke-dashoffset:14}65%,100%{stroke-dashoffset:-100}}
+@keyframes ok{0%,62%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.key *{animation:none!important}}
