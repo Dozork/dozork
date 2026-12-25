@@ -530,7 +530,18 @@ export function HowItWorks() {
 
               <details>
                 <summary>Can a license be verified offline?</summary>
+                
                 <p>
                   Offline verification is not a confirmed initial capability.
                   Do not design around it until a supported offline
-                  verification method and its security m
+                  verification method and its security model are defined.
+                </p>
+              </details>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}
+
