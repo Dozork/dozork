@@ -1,5 +1,5 @@
 import "./product.css";
-
+import { UnlockDemo } from "./UnlockDemo";
 const flow = [
   ["Issue", "Create a license, link it to a customer and set an expiry date."],
   ["Activate", "The license is activated on a device, within the limit you set."],
