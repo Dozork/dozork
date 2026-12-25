@@ -1,5 +1,6 @@
 import "./product.css";
 import { UnlockDemo } from "./UnlockDemo";
+
 const flow = [
   ["Issue", "Create a license, link it to a customer and set an expiry date."],
   ["Activate", "The license is activated on a device, within the limit you set."],
@@ -17,11 +18,12 @@ const capabilities = [
 export function Product() {
   return (
     <>
-      <section className="section orange">
+      <section className="section orange" style={{ textAlign: "center" }}>
         <div className="wrap">
           <h1>Licensing, so you can get back to your product.</h1>
-          <p className="lead">Dozork is developer-focused infrastructure for issuing, verifying and managing software licenses.</p>
+          <p className="lead" style={{ marginInline: "auto" }}>Dozork is developer-focused infrastructure for issuing, verifying and managing software licenses.</p>
           <p><strong>In development.</strong> The capabilities on this page are planned for version 1 and are not available yet.</p>
+          <UnlockDemo />
         </div>
       </section>
 
