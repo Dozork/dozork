@@ -4,6 +4,7 @@ import { SiteLayout } from "../components/layout/SiteLayout";
 import { Home } from "../pages/Home/Home";
 import { Product } from "../pages/Product/Product";
 import { Pricing } from "../pages/Pricing/Pricing";
+import { HowItWorks } from "../pages/HowItWorks/HowItWorks";
 import { SimplePage } from "../pages/SimplePage";
 
 export const router = createBrowserRouter([
@@ -34,13 +35,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/how-it-works",
-        element: (
-          <SimplePage
-            eyebrow="HOW IT WORKS"
-            title="Issue a license. Verify access. Stay in control."
-            description="Connect your application to Dozork, create licenses for customers and verify permissions through a developer-friendly API."
-          />
-        )
+        element: <HowItWorks />
       },
       {
         path: "/documentation",
