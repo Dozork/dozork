@@ -512,4 +512,471 @@ export default function Documentation() {
             </div>
             <h2>Activations and devices</h2>
             <p className="docs-lead">
-    
+                            A device activation represents an application installation
+              that has been associated with a license. Activation rules
+              help control how many devices can use the same license.
+            </p>
+            <p>
+              This is particularly useful for desktop applications,
+              development tools and other software that customers install
+              across multiple machines.
+            </p>
+
+            <h3>How activations work</h3>
+            <ol className="docs-ordered-list">
+              <li>The customer enters or supplies a valid license.</li>
+              <li>The application requests an activation through the licensing service.</li>
+              <li>The service checks the license status and its activation policy.</li>
+              <li>If the request is permitted, the device is associated with the license.</li>
+              <li>The application can subsequently verify the license and activation state.</li>
+            </ol>
+
+            <h3>Activation limits</h3>
+            <p>
+              An activation limit defines the maximum number of devices
+              permitted to use a license at the same time. For example,
+              a limit of three would allow a customer to activate up to
+              three devices, subject to the product's licensing policy.
+            </p>
+
+            <h3>Deactivation and device replacement</h3>
+            <p>
+              Customers may need to replace a computer, reinstall an
+              operating system or move their software to another device.
+              A licensing system should provide a controlled way to
+              release an existing activation before a new one is created.
+            </p>
+            <p>
+              Device identifiers should be designed carefully. Applications
+              should avoid collecting unnecessary hardware information or
+              relying on invasive fingerprinting techniques. Use a
+              deliberate application-generated device identifier where
+              appropriate, and protect it as part of the activation flow.
+            </p>
+
+            <InfoNote title="Implementation status" type="warning">
+              Device activation, deactivation and activation-limit
+              enforcement are part of the intended Dozork licensing model.
+              The final API contract and device-management behaviour will
+              be documented when implemented.
+            </InfoNote>
+          </section>
+
+          <section id="lifecycle" className="docs-section">
+            <div className="docs-section-meta">
+              <span>08 / FOUNDATIONS</span>
+              <Status>Concept</Status>
+            </div>
+            <h2>License lifecycle</h2>
+            <p className="docs-lead">
+              A license moves through different states as it is issued,
+              used, updated and eventually withdrawn.
+            </p>
+            <p>
+              A lifecycle model gives developers a consistent way to
+              understand whether a license should continue granting access.
+              The exact state transitions and administrative rules must be
+              defined by the licensing service.
+            </p>
+
+            <div className="docs-lifecycle">
+              <div className="docs-lifecycle-step">
+                <span>01 / CREATION</span>
+                <strong>Created</strong>
+                <i>→</i>
+              </div>
+              <div className="docs-lifecycle-step">
+                <span>02 / DELIVERY</span>
+                <strong>Issued</strong>
+                <i>→</i>
+              </div>
+              <div className="docs-lifecycle-step">
+                <span>03 / USAGE</span>
+                <strong>Active</strong>
+                <i>→</i>
+              </div>
+              <div className="docs-lifecycle-step">
+                <span>04 / END STATE</span>
+                <strong>Expired or revoked</strong>
+              </div>
+            </div>
+
+            <h3>Common lifecycle states</h3>
+            <div className="docs-table-wrap">
+              <table className="docs-table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Meaning</th>
+                    <th>Access expectation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Created</td>
+                    <td>A license record has been created.</td>
+                    <td>Depends on issuance and activation rules.</td>
+                  </tr>
+                  <tr>
+                    <td>Active</td>
+                    <td>The license is currently valid under its rules.</td>
+                    <td>Access may be granted.</td>
+                  </tr>
+                  <tr>
+                    <td>Expired</td>
+                    <td>The license has passed its expiry condition.</td>
+                    <td>Access should not be granted.</td>
+                  </tr>
+                  <tr>
+                    <td>Revoked</td>
+                    <td>An authorized action has withdrawn the license.</td>
+                    <td>Access should not be granted.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Expiry versus revocation</h3>
+            <p>
+              Expiry is generally time-based. A license reaches its expiry
+              condition when its permitted validity period ends. Revocation
+              is an administrative action that withdraws permission before
+              or independently of the scheduled expiry.
+            </p>
+            <p>
+              Applications should not treat an expired license and a
+              revoked license as interchangeable for administrative
+              reporting, even though both normally mean that protected
+              access should be denied.
+            </p>
+
+            <InfoNote title="State transitions" type="warning">
+              The lifecycle above describes the intended conceptual model.
+              Exact transition rules, reactivation behaviour and available
+              administrative actions will be confirmed by the implemented
+              service.
+            </InfoNote>
+          </section>
+
+          <section id="integration" className="docs-section">
+            <div className="docs-section-meta">
+              <span>09 / DEVELOPMENT</span>
+              <Status>Guide</Status>
+            </div>
+            <h2>Integration guide</h2>
+            <p className="docs-lead">
+              Integrate licensing at the boundary where your application
+              decides whether a customer can access protected functionality.
+            </p>
+            <p>
+              A good integration separates license management from
+              application behaviour. Your software should have a clear
+              authorization boundary, a defined response to verification
+              failures and a secure way to handle credentials.
+            </p>
+
+            <h3>Choose the right integration boundary</h3>
+            <p>
+              For applications with a trusted backend, perform sensitive
+              license verification from that backend whenever possible.
+              The backend can protect credentials and make authorization
+              decisions without exposing management secrets to customers.
+            </p>
+            <p>
+              Desktop and mobile applications have different constraints.
+              They may need to communicate with a backend service or use
+              a narrowly scoped verification mechanism. A secret embedded
+              in a distributed application should never be treated as
+              confidential.
+            </p>
+
+            <h3>Recommended integration sequence</h3>
+            <ol className="docs-ordered-list">
+              <li>Identify the features and operations that require a valid license.</li>
+              <li>Define the product's license rules and entitlement model.</li>
+              <li>Choose a trusted location for verification and credential handling.</li>
+              <li>Connect the application to the verification interface once available.</li>
+              <li>Map verification results to application permissions.</li>
+              <li>Handle network failures, invalid credentials and expired licenses deliberately.</li>
+              <li>Test activation, device replacement and revocation scenarios.</li>
+            </ol>
+
+            <h3>Example: application-side authorization</h3>
+            <p>
+              The following example illustrates the separation between a
+              verification result and a feature decision. It is generic
+              application logic, not a released Dozork SDK.
+            </p>
+
+            <CodeSample
+              title="license-access.ts"
+              language="typescript"
+              code={`type LicenseResult = {
+  valid: boolean;
+  entitlements: string[];
+};
+
+function canUseFeature(
+  license: LicenseResult,
+  feature: string
+): boolean {
+  if (!license.valid) {
+    return false;
+  }
+
+  return license.entitlements.includes(feature);
+}
+
+// Example application decision:
+const canExport = canUseFeature(
+  licenseResult,
+  "advanced-export"
+);
+
+if (canExport) {
+  enableAdvancedExport();
+} else {
+  showUpgradeMessage();
+}`}
+            />
+
+            <InfoNote title="Do not trust client-side checks alone">
+              A user can inspect and modify software running on their own
+              device. For valuable operations and protected server-side
+              resources, enforce authorization on a trusted backend rather
+              than relying exclusively on a local boolean or UI state.
+            </InfoNote>
+          </section>
+
+          <section id="verification" className="docs-section">
+            <div className="docs-section-meta">
+              <span>10 / DEVELOPMENT</span>
+              <Status>Concept</Status>
+            </div>
+            <h2>License verification</h2>
+            <p className="docs-lead">
+              Verification determines whether a license currently satisfies
+              the conditions required by your application.
+            </p>
+            <p>
+              A verification operation should evaluate more than whether
+              a license identifier exists. It should consider the relevant
+              product, license state, expiry conditions and any applicable
+              activation or entitlement rules.
+            </p>
+
+            <h3>What should be evaluated?</h3>
+            <div className="docs-table-wrap">
+              <table className="docs-table">
+                <thead>
+                  <tr>
+                    <th>Check</th>
+                    <th>Question</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Existence</td>
+                    <td>Does the license record exist?</td>
+                  </tr>
+                  <tr>
+                    <td>Product association</td>
+                    <td>Does the license belong to the expected product?</td>
+                  </tr>
+                  <tr>
+                    <td>Status</td>
+                    <td>Has the license been revoked or otherwise disabled?</td>
+                  </tr>
+                  <tr>
+                    <td>Validity period</td>
+                    <td>Is the license within its permitted validity period?</td>
+                  </tr>
+                  <tr>
+                    <td>Activation</td>
+                    <td>Does the device satisfy the activation policy?</td>
+                  </tr>
+                  <tr>
+                    <td>Entitlements</td>
+                    <td>Does the license grant the requested capability?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Verification should be explicit</h3>
+            <p>
+              Applications should make authorization decisions based on
+              structured verification results rather than guessing from
+              an HTTP status alone. A successful network request does not
+              necessarily mean that the license is valid.
+            </p>
+            <p>
+              Similarly, a temporary network failure should not be
+              misrepresented as a confirmed revocation. Your application
+              should distinguish an authorization denial from an inability
+              to reach the verification service.
+            </p>
+
+            <h3>Handling verification failures</h3>
+            <ul>
+              <li>Do not grant protected access when a required verification fails.</li>
+              <li>Do not expose internal service errors or credentials to end users.</li>
+              <li>Give temporary network failures a deliberate recovery path.</li>
+              <li>Use carefully defined caching rules if verification results are cached.</li>
+              <li>Re-check authorization when a cached result is no longer trustworthy.</li>
+            </ul>
+
+            <InfoNote title="Availability">
+              The verification behaviour described here is an architectural
+              guide. Dozork's production verification endpoint, response
+              schema and caching contract must be published before
+              developers rely on them.
+            </InfoNote>
+          </section>
+
+          <section id="api-overview" className="docs-section">
+            <div className="docs-section-meta">
+              <span>11 / API REFERENCE</span>
+              <Status>Planned</Status>
+            </div>
+            <h2>API overview</h2>
+            <p className="docs-lead">
+              The planned API will provide programmatic access to licensing
+              management and verification operations.
+            </p>
+            <p>
+              Dozork is intended to expose separate interfaces for
+              administrative operations and application-level license
+              checks. This allows each interface to have its own
+              authentication model, permissions and operational limits.
+            </p>
+
+            <h3>Management API</h3>
+            <p>
+              The management interface is intended for authorized
+              developers and backend services. Its responsibilities include
+              managing projects, products, customers and licenses, subject
+              to the permissions of the authenticated account.
+            </p>
+
+            <h3>Verification API</h3>
+            <p>
+              The verification interface is intended for applications
+              and trusted backend services that need to evaluate a
+              license. It should expose only the information and operations
+              required for that purpose.
+            </p>
+
+            <h3>API design principles</h3>
+            <ul>
+              <li>Consistent request and response structures.</li>
+              <li>Clear authentication and permission boundaries.</li>
+              <li>Predictable error responses.</li>
+              <li>Input validation and explicit resource ownership.</li>
+              <li>Rate limiting and abuse protection.</li>
+              <li>Documented compatibility and versioning rules.</li>
+            </ul>
+
+            <InfoNote title="No released endpoint contract yet" type="warning">
+              Endpoint paths, HTTP methods, request schemas, response
+              examples and versioning rules are intentionally not specified
+              here as released contracts. They must match the actual
+              implementation before being published as API reference.
+            </InfoNote>
+          </section>
+
+          <section id="api-auth" className="docs-section">
+            <div className="docs-section-meta">
+              <span>12 / API REFERENCE</span>
+              <Status>Planned</Status>
+            </div>
+            <h2>Authentication</h2>
+            <p className="docs-lead">
+              API credentials identify the calling application or service
+              and determine which operations it is allowed to perform.
+            </p>
+            <p>
+              Authentication proves the identity associated with a
+              request. Authorization determines whether that identity
+              has permission to perform the requested operation.
+              These are separate checks and should be designed together.
+            </p>
+
+            <h3>Credential separation</h3>
+            <p>
+              Management credentials should be reserved for trusted
+              environments such as a developer's backend or secure
+              deployment environment. They must not be embedded in
+              browser code, public repositories or distributed application
+              binaries.
+            </p>
+            <p>
+              Verification credentials should have a narrower purpose
+              and permission scope wherever the final architecture
+              supports that separation.
+            </p>
+
+            <h3>Credential handling guidelines</h3>
+            <div className="docs-checklist">
+              <div className="docs-checklist-item">
+                <span>01</span>
+                <p>Store private credentials in environment variables or a dedicated secret manager.</p>
+              </div>
+              <div className="docs-checklist-item">
+                <span>02</span>
+                <p>Never commit credentials to source control or include them in client-side bundles.</p>
+              </div>
+              <div className="docs-checklist-item">
+                <span>03</span>
+                <p>Restrict credentials to the minimum required permissions.</p>
+              </div>
+              <div className="docs-checklist-item">
+                <span>04</span>
+                <p>Rotate credentials if they are exposed or suspected to be compromised.</p>
+              </div>
+              <div className="docs-checklist-item">
+                <span>05</span>
+                <p>Remove credentials that are no longer required.</p>
+              </div>
+            </div>
+
+            <h3>Authentication is not authorization</h3>
+            <p>
+              A correctly authenticated request can still be rejected.
+              For example, an account may not own the requested resource
+              or the credential may not have permission to perform a
+              particular operation. Implementations should enforce
+              resource ownership and permission checks on the server.
+            </p>
+
+            <InfoNote title="Credential format" type="warning">
+              Dozork's final API authentication scheme, credential format,
+              rotation behaviour and permission scopes will be documented
+              once those contracts are implemented.
+            </InfoNote>
+          </section>
+
+          <section id="api-errors" className="docs-section">
+            <div className="docs-section-meta">
+              <span>13 / API REFERENCE</span>
+              <Status>Guide</Status>
+            </div>
+            <h2>Errors and responses</h2>
+            <p className="docs-lead">
+              Reliable integrations distinguish application errors,
+              authorization failures and temporary service problems.
+            </p>
+            <p>
+              Your integration should not assume that every unsuccessful
+              request has the same cause. A malformed request, an invalid
+              credential and a temporary service outage require different
+              responses from your application.
+            </p>
+
+            <h3>Common HTTP status categories</h3>
+            <div className="docs-table-wrap">
+              <table className="docs-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+        
