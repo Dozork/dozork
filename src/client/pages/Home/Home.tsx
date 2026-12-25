@@ -1,297 +1,90 @@
 import { Link } from "react-router-dom";
+import { PixelKey } from "../../components/marketing/PixelKey";
 
 const steps = [
-  {
-    title: "Create a license",
-    description:
-      "Issue licenses for the software and products you distribute."
-  },
-  {
-    title: "Verify access",
-    description:
-      "Let your application check whether a license is valid before granting access."
-  },
-  {
-    title: "Manage licenses",
-    description:
-      "Keep track of issued licenses, activations and their status."
-  }
+  ["Create a license", "Issue a key for each customer and product, so access is tied to what they bought."],
+  ["Verify access", "Your app sends the key to Dozork and unlocks only when the answer says it is valid."],
+  ["Manage it", "See which licenses are active, where they are activated, and turn one off when needed."],
 ];
-
-function ArrowIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      width="18"
-      height="18"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 10h12M10 4l6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      width="18"
-      height="18"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="m4 10 4 4 8-8"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const uses = [
+  ["Desktop apps", "Check a key at launch and unlock the paid features."],
+  ["Plugins and themes", "Give each buyer a key and limit how many sites can use it."],
+  ["Internal tools", "Control which teams and machines can run your software."],
+];
+const faqs = [
+  ["Is Dozork available now?", "Dozork is still being built. Contact us if you want to follow its progress."],
+  ["Do I have to build my own license server?", "No. Handling that part for you is what Dozork is designed to do."],
+  ["What will it cost?", "Pricing will be published before public launch."],
+];
 
 export function Home() {
   return (
-    <main className="home">
-
-      {/* HERO */}
-
-      <section className="home-hero section-shell">
-        <div className="home-hero-copy">
-          <span className="home-eyebrow">
-            SOFTWARE LICENSING INFRASTRUCTURE
-          </span>
-
-          <h1>
-            Software licensing,
-            <br />
-            <em>without the overhead.</em>
-          </h1>
-
-          <p className="home-lead">
-            Create, verify and manage software licenses through
-            one developer-focused licensing layer. Keep your
-            attention on building your product.
-          </p>
-
-          <div className="home-actions">
-            <Link className="button button-orange" to="/product">
-              Explore Dozork <ArrowIcon />
-            </Link>
-
-            <Link className="underlined-link" to="/how-it-works">
-              How it works <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-
-        {/* PRODUCT FLOW */}
-
-        <div className="license-visual">
-          <div className="license-visual-header">
-            <span>LICENSING FLOW</span>
-            <span className="visual-example">ILLUSTRATIVE EXAMPLE</span>
-          </div>
-
-          <div className="flow-diagram">
-            <div className="flow-node application-node">
-              <span className="node-symbol">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect
-                    x="3"
-                    y="4"
-                    width="18"
-                    height="16"
-                    rx="2"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M3 9h18M8 4v5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </span>
-              <span className="node-title">Your application</span>
-              <span className="node-subtitle">License check</span>
-            </div>
-
-            <div className="flow-connector">
-              <span className="flow-line" />
-              <span className="flow-pulse" />
-              <span className="flow-connector-label">VERIFY</span>
-            </div>
-
-            <div className="flow-node dozork-node">
-              <span className="node-symbol node-symbol-orange">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="m8 12 2.5 2.5L16 9"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <span className="node-title">Dozork</span>
-              <span className="node-subtitle">License verification</span>
-            </div>
-          </div>
-
-          <div className="visual-divider" />
-
-          <div className="license-result">
-            <div className="result-information">
-              <span className="result-label">VERIFICATION RESULT</span>
-              <strong>License status</strong>
-              <span className="result-description">
-                Example response from a verification check
-              </span>
-            </div>
-
-            <div className="result-status">
-              <span className="status-indicator" />
-              Active
-            </div>
-          </div>
-
-          <div className="visual-bottom">
-            <span>APPLICATION</span>
-            <span>DOZORK</span>
-            <span>ACCESS DECISION</span>
-          </div>
+    <>
+      <section className="section orange" style={{ textAlign: "center" }}>
+        <div className="wrap">
+          <h1>One key opens<br />what you allow.</h1>
+          <p>Software licensing and license management for the products you build.</p>
+          <a className="button" href="#how">See how it works</a>
+          <PixelKey />
         </div>
       </section>
 
-      {/* EDITORIAL INTRO */}
-
-      <section className="home-intro">
-        <div className="section-shell home-intro-inner">
-          <span className="home-eyebrow">
-            THE LICENSING LAYER
-          </span>
-
-          <h2>
-            Your software is the product.
-            <br />
-            <em>Licensing is infrastructure.</em>
-          </h2>
-
-          <p>
-            You shouldn't have to build an entire licensing
-            system around the software you're trying to ship.
-            Dozork is being built to handle that layer.
-          </p>
-        </div>
-      </section>
-
-      {/* PROCESS */}
-
-      <section className="home-process section-shell">
-        <div className="process-heading">
+      <section className="section" id="how">
+        <div className="wrap split">
           <div>
-            <span className="home-eyebrow">HOW IT WORKS</span>
-            <h2>
-              Three parts.
-              <br />
-              <em>One connected flow.</em>
-            </h2>
+            <h2>From sale to unlocked in three steps</h2>
+            <p>Your software stays your product. Dozork is being built to handle who can use it.</p>
           </div>
-
-          <p>
-            From issuing a license to checking whether
-            your application should grant access.
-          </p>
-        </div>
-
-        <div className="process-list">
-          {steps.map((step, index) => (
-            <article className="process-row" key={step.title}>
-              <span className="process-index">
-                0{index + 1}
-              </span>
-
-              <h3>{step.title}</h3>
-
-              <p>{step.description}</p>
-
-              <span className="process-arrow">
-                <ArrowIcon />
-              </span>
-            </article>
-          ))}
+          <ol>
+            {steps.map(([title, text]) => (
+              <li className="row" key={title}><h3>{title}</h3><p>{text}</p></li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* DEVELOPER SECTION */}
-
-      <section className="home-developer">
-        <div className="section-shell developer-layout">
-          <div className="developer-heading">
-            <span className="home-eyebrow">
-              BUILT AROUND YOUR SOFTWARE
-            </span>
-
-            <h2>
-              Keep building.
-              <br />
-              <em>Keep control.</em>
-            </h2>
+      <section className="section dark">
+        <div className="wrap split">
+          <div>
+            <h2>One request answers the question</h2>
+            <p>Your app asks whether a key is valid and acts on the reply. This example shows the planned shape, not a live API.</p>
           </div>
+          <pre>{`POST /v1/licenses/verify
+{ "license_key": "dz_123456" }
 
-          <div className="developer-detail">
-            <p>
-              Dozork is being developed as a focused licensing
-              platform for software creators. The aim is simple:
-              make license creation, verification and management
-              easier to integrate into the products you build.
-            </p>
+200 OK
+{ "status": "active" }`}</pre>
+        </div>
+      </section>
 
-            <Link
-              className="underlined-link"
-              to="/documentation"
-            >
-              Explore documentation <ArrowIcon />
-            </Link>
+      <section className="section">
+        <div className="wrap">
+          <h2>Made for software you sell or share</h2>
+          <div className="split">
+            {uses.map(([title, text]) => (
+              <div className="row" key={title}><h3>{title}</h3><p>{text}</p></div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-
-      <section className="home-final section-shell">
-        <div>
-          <span className="home-eyebrow">
-            DOZORK
-          </span>
-
-          <h2>
-            Build your software.
-            <br />
-            We'll handle the licensing layer.
-          </h2>
+      <section className="section">
+        <div className="wrap split">
+          <h2>Questions</h2>
+          <div>
+            {faqs.map(([q, a]) => (
+              <details key={q}><summary>{q}</summary><p>{a}</p></details>
+            ))}
+          </div>
         </div>
-
-        <Link className="button button-orange" to="/product">
-          Discover the platform <ArrowIcon />
-        </Link>
       </section>
 
-    </main>
+      <section className="section orange">
+        <div className="wrap">
+          <h2>Build your software. Control who uses it.</h2>
+          <Link className="button" to="/product">Explore the product</Link>
+        </div>
+      </section>
+    </>
   );
 }
