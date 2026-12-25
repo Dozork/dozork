@@ -1,76 +1,28 @@
-
-import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 export function SiteLayout() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
 
   return (
     <>
-      <header className="site-header">
-        <div className="header-inner">
-          <Link className="wordmark" to="/" aria-label="Dozork home">
-            dozork<span>.</span>
-          </Link>
-
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span />
-            <span />
-          </button>
-
-          <nav
-            className={`main-nav${menuOpen ? " is-open" : ""}`}
-            aria-label="Main navigation"
-          >
-            <NavLink to="/product" onClick={() => setMenuOpen(false)}>Product</NavLink>
-            <NavLink to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</NavLink>
-            <NavLink to="/documentation" onClick={() => setMenuOpen(false)}>Docs</NavLink>
-            <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
-          </nav>
-
-          <div className="header-actions">
-            <a className="text-link" href="mailto:hello@dozork.com">Contact</a>
-            <a className="button button-dark button-small" href="mailto:hello@dozork.com">
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
+      <header className="nav">
+        <nav className="wrap" aria-label="Main navigation">
+          <Link className="logo" to="/">dozork<span>.</span></Link>
+          <NavLink to="/product">Product</NavLink>
+          <NavLink to="/pricing">Pricing</NavLink>
+          <NavLink to="/documentation">Docs</NavLink>
+          <NavLink to="/about">About</NavLink>
+        </nav>
       </header>
-
-      <main>
-        <Outlet />
-      </main>
-
-      <footer className="site-footer">
-        <div className="footer-top">
-          <Link className="wordmark footer-wordmark" to="/">
-            dozork<span>.</span>
-          </Link>
-
-          <p>
-            Software licensing infrastructure.
-            <br />
-            Made for the people who build software.
-          </p>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Dozork</span>
-
-          <div className="footer-links">
-            <Link to="/product">Product</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/documentation">Documentation</Link>
-            <Link to="/about">About</Link>
-          </div>
-
-          <span>Built for developers.</span>
+      <main><Outlet /></main>
+      <footer className="footer">
+        <div className="wrap">
+          <span className="logo">dozork<span>.</span></span>
+          <Link to="/how-it-works">How it works</Link>
+          <a href="mailto:hello@dozork.com">Contact</a>
+          <a>© {new Date().getFullYear()} Dozork</a>
         </div>
       </footer>
     </>
