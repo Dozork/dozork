@@ -3,7 +3,9 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 export function SiteLayout() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+    useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
