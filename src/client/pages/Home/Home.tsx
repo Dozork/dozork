@@ -1,302 +1,297 @@
-
 import { Link } from "react-router-dom";
 
-const capabilities = [
+const steps = [
   {
-    number: "01",
-    title: "Create licenses",
-    text: "Define license keys around your products, plans and the permissions customers receive."
+    title: "Create a license",
+    description:
+      "Issue licenses for the software and products you distribute."
   },
   {
-    number: "02",
     title: "Verify access",
-    text: "Give your application a consistent way to check license validity and access permissions."
+    description:
+      "Let your application check whether a license is valid before granting access."
   },
   {
-    number: "03",
-    title: "Manage activations",
-    text: "Keep track of customers, activations, license status and changes from one workspace."
+    title: "Manage licenses",
+    description:
+      "Keep track of issued licenses, activations and their status."
   }
 ];
 
-const features = [
-  {
-    icon: "↯",
-    title: "Fast verification",
-    text: "A straightforward verification layer between your application and its licensing rules."
-  },
-  {
-    icon: "</>",
-    title: "Developer focused",
-    text: "An API-first approach designed to fit into the software you already build."
-  },
-  {
-    icon: "⌑",
-    title: "Clear control",
-    text: "A considered way to manage license access without building every component yourself."
-  }
-];
-
-function HeroArtwork() {
+function ArrowIcon() {
   return (
-    <div className="hero-art" aria-label="Dozork geometric artwork">
-      <svg
-        className="hero-art-svg"
-        viewBox="0 0 600 520"
-        role="img"
-        aria-labelledby="art-title"
-      >
-        <title id="art-title">Geometric orange and black composition</title>
-
-        <defs>
-          <pattern
-            id="art-grid-pattern"
-            width="48"
-            height="48"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 48 0 L 0 0 0 48"
-              fill="none"
-              stroke="#171714"
-              strokeOpacity=".11"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-
-        <rect width="600" height="520" fill="url(#art-grid-pattern)" />
-
-        <g
-          fill="none"
-          stroke="#171714"
-          strokeOpacity=".22"
-          strokeWidth="1"
-        >
-          <circle cx="340" cy="245" r="205" />
-          <path d="M340 0V520M0 245H600" />
-          <path d="M120 0V520M460 0V520M0 100H600M0 390H600" />
-          <path d="M120 100H460V390H120Z" />
-          <path d="M120 100L460 390M460 100L120 390" strokeOpacity=".06" />
-        </g>
-
-        <path
-          d="M120 100H390V240H270V390H120Z"
-          fill="#f15b2a"
-        />
-
-        <rect
-          x="390"
-          y="240"
-          width="120"
-          height="150"
-          fill="#171714"
-        />
-
-        <rect
-          x="390"
-          y="30"
-          width="80"
-          height="80"
-          fill="#171714"
-        />
-
-        <rect
-          x="510"
-          y="0"
-          width="70"
-          height="70"
-          fill="#171714"
-        />
-
-        <rect
-          x="80"
-          y="390"
-          width="45"
-          height="70"
-          fill="#171714"
-        />
-
-        <g
-          fill="none"
-          stroke="#171714"
-          strokeOpacity=".3"
-          strokeWidth="1"
-        >
-          <path d="M120 100H80M120 390H80M510 390H550" />
-          <path d="M390 30V0M470 30H510" />
-        </g>
-      </svg>
-
-      <span className="art-index">DZ—001 / ACCESS CONTROL</span>
-      <span className="art-coordinate art-coordinate-top">01 / 04</span>
-      <div className="art-caption">
-        <span>LICENSING SYSTEMS</span>
-        <span>ACCESS IS A FEATURE.</span>
-      </div>
-    </div>
+    <svg
+      viewBox="0 0 20 20"
+      width="18"
+      height="18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 10h12M10 4l6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
-function ApiPreview() {
+function CheckIcon() {
   return (
-    <div className="api-preview">
-      <div className="api-preview-header">
-        <div className="terminal-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span>ILLUSTRATIVE API REQUEST</span>
-        <span className="terminal-language">curl</span>
-      </div>
-
-      <div className="api-preview-body">
-        <p>
-          <span className="api-method">POST</span>{" "}
-          /v1/licenses/verify
-        </p>
-        <pre>{`{
-  "license_key": "dz_123456"
-}`}</pre>
-        <div className="api-response">
-          <span className="response-dot" />
-          <span>Response:</span>
-          <code>{'{ "status": "active" }'}</code>
-        </div>
-      </div>
-    </div>
+    <svg
+      viewBox="0 0 20 20"
+      width="18"
+      height="18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="m4 10 4 4 8-8"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
 export function Home() {
   return (
-    <>
-      <section className="hero section-shell">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
+    <main className="home">
+
+      {/* HERO */}
+
+      <section className="home-hero section-shell">
+        <div className="home-hero-copy">
+          <span className="home-eyebrow">
             SOFTWARE LICENSING INFRASTRUCTURE
-          </div>
+          </span>
 
           <h1>
             Software licensing,
             <br />
-            <em>reimagined.</em>
+            <em>without the overhead.</em>
           </h1>
 
-          <p className="hero-description">
-            Create, verify and manage software licenses with
-            infrastructure designed for developers and the
-            products they build.
+          <p className="home-lead">
+            Create, verify and manage software licenses through
+            one developer-focused licensing layer. Keep your
+            attention on building your product.
           </p>
 
-          <div className="hero-actions">
+          <div className="home-actions">
             <Link className="button button-orange" to="/product">
-              Explore Dozork <span aria-hidden="true">→</span>
+              Explore Dozork <ArrowIcon />
             </Link>
 
             <Link className="underlined-link" to="/how-it-works">
-              Learn more
+              How it works <ArrowIcon />
             </Link>
           </div>
+        </div>
 
-          <div className="hero-note">
-            <span className="note-rule" />
-            BUILT FOR THE PEOPLE BUILDING SOFTWARE.
+        {/* PRODUCT FLOW */}
+
+        <div className="license-visual">
+          <div className="license-visual-header">
+            <span>LICENSING FLOW</span>
+            <span className="visual-example">ILLUSTRATIVE EXAMPLE</span>
+          </div>
+
+          <div className="flow-diagram">
+            <div className="flow-node application-node">
+              <span className="node-symbol">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M3 9h18M8 4v5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              </span>
+              <span className="node-title">Your application</span>
+              <span className="node-subtitle">License check</span>
+            </div>
+
+            <div className="flow-connector">
+              <span className="flow-line" />
+              <span className="flow-pulse" />
+              <span className="flow-connector-label">VERIFY</span>
+            </div>
+
+            <div className="flow-node dozork-node">
+              <span className="node-symbol node-symbol-orange">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="m8 12 2.5 2.5L16 9"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span className="node-title">Dozork</span>
+              <span className="node-subtitle">License verification</span>
+            </div>
+          </div>
+
+          <div className="visual-divider" />
+
+          <div className="license-result">
+            <div className="result-information">
+              <span className="result-label">VERIFICATION RESULT</span>
+              <strong>License status</strong>
+              <span className="result-description">
+                Example response from a verification check
+              </span>
+            </div>
+
+            <div className="result-status">
+              <span className="status-indicator" />
+              Active
+            </div>
+          </div>
+
+          <div className="visual-bottom">
+            <span>APPLICATION</span>
+            <span>DOZORK</span>
+            <span>ACCESS DECISION</span>
           </div>
         </div>
-
-        <HeroArtwork />
       </section>
 
-      <section className="feature-preview section-shell">
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <article className="feature-item" key={feature.title}>
-              <span className="feature-icon">{feature.icon}</span>
-              <h2>{feature.title}</h2>
-              <p>{feature.text}</p>
-            </article>
-          ))}
-        </div>
+      {/* EDITORIAL INTRO */}
 
-        <ApiPreview />
-      </section>
+      <section className="home-intro">
+        <div className="section-shell home-intro-inner">
+          <span className="home-eyebrow">
+            THE LICENSING LAYER
+          </span>
 
-      <section className="intro-band">
-        <div className="section-shell intro-inner">
-          <span className="section-index">A BETTER WAY TO LICENSE</span>
+          <h2>
+            Your software is the product.
+            <br />
+            <em>Licensing is infrastructure.</em>
+          </h2>
 
           <p>
-            Licensing shouldn't become another product you
-            have to build. <strong>Dozork provides a dedicated
-            foundation for software access.</strong>
+            You shouldn't have to build an entire licensing
+            system around the software you're trying to ship.
+            Dozork is being built to handle that layer.
           </p>
         </div>
       </section>
 
-      <section className="capabilities section-shell">
-        <div className="section-heading">
+      {/* PROCESS */}
+
+      <section className="home-process section-shell">
+        <div className="process-heading">
           <div>
-            <span className="section-index">THE FOUNDATION</span>
+            <span className="home-eyebrow">HOW IT WORKS</span>
             <h2>
-              Everything starts
+              Three parts.
               <br />
-              with <em>control.</em>
+              <em>One connected flow.</em>
             </h2>
           </div>
 
           <p>
-            The essential building blocks for issuing,
-            verifying and managing software licenses.
+            From issuing a license to checking whether
+            your application should grant access.
           </p>
         </div>
 
-        <div className="capability-list">
-          {capabilities.map((item) => (
-            <article className="capability" key={item.number}>
-              <span className="capability-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <span className="capability-mark" aria-hidden="true">
-                ↗
+        <div className="process-list">
+          {steps.map((step, index) => (
+            <article className="process-row" key={step.title}>
+              <span className="process-index">
+                0{index + 1}
+              </span>
+
+              <h3>{step.title}</h3>
+
+              <p>{step.description}</p>
+
+              <span className="process-arrow">
+                <ArrowIcon />
               </span>
             </article>
           ))}
         </div>
-
-        <Link className="section-more-link" to="/product">
-          Explore the platform <span aria-hidden="true">→</span>
-        </Link>
       </section>
 
-      <section className="developer-band">
-        <div className="section-shell developer-inner">
-          <div>
-            <span className="section-index">MADE FOR BUILDERS</span>
+      {/* DEVELOPER SECTION */}
+
+      <section className="home-developer">
+        <div className="section-shell developer-layout">
+          <div className="developer-heading">
+            <span className="home-eyebrow">
+              BUILT AROUND YOUR SOFTWARE
+            </span>
+
             <h2>
-              Your product.
+              Keep building.
               <br />
-              <em>Your rules.</em>
+              <em>Keep control.</em>
             </h2>
           </div>
 
-          <div className="developer-copy">
+          <div className="developer-detail">
             <p>
-              Your application should own its product experience.
-              Dozork is being built to handle the licensing layer
-              alongside it, with developer-friendly tools and
-              a clear approach to software access.
+              Dozork is being developed as a focused licensing
+              platform for software creators. The aim is simple:
+              make license creation, verification and management
+              easier to integrate into the products you build.
             </p>
 
-            <Link className="underlined-link" to="/documentation">
-              Explore the developer experience
-              <span aria-hidden="true">→</span>
+            <Link
+              className="underlined-link"
+              to="/documentation"
+            >
+              Explore documentation <ArrowIcon />
             </Link>
           </div>
         </div>
       </section>
-    </>
+
+      {/* FINAL CTA */}
+
+      <section className="home-final section-shell">
+        <div>
+          <span className="home-eyebrow">
+            DOZORK
+          </span>
+
+          <h2>
+            Build your software.
+            <br />
+            We'll handle the licensing layer.
+          </h2>
+        </div>
+
+        <Link className="button button-orange" to="/product">
+          Discover the platform <ArrowIcon />
+        </Link>
+      </section>
+
+    </main>
   );
 }
