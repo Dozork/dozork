@@ -5,3 +5,14 @@
 .concept{border:2px dashed var(--ink);padding:24px;overflow-x:auto}
 .concept table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
 .concept th,.concept td{padding:14px 12px;border-bottom:1px solid var(--line)}
+.unlock{width:100%;max-width:640px;display:block;margin:48px auto 0;text-anchor:middle}
+.unlock .f{animation:fill 8s steps(1) infinite both}
+.unlock .card{animation:card 8s ease-in-out infinite}
+.unlock .ok,.unlock .off{fill:var(--ink);font-size:18px;font-weight:600}
+.unlock .ok{animation:ok-text 8s steps(1) infinite both}
+.unlock .off{opacity:0;animation:off-text 8s steps(1) infinite}
+@keyframes fill{0%{opacity:0}20%{opacity:1}75%,100%{opacity:0}}
+@keyframes card{0%,85%,100%{transform:none}14%,70%{transform:translateY(-22px)}}
+@keyframes ok-text{0%{opacity:0}18%{opacity:1}72%,100%{opacity:0}}
+@keyframes off-text{0%{opacity:0}78%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.unlock *{animation:none!important}}
