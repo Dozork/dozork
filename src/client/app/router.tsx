@@ -1,10 +1,10 @@
-
 import { createBrowserRouter } from "react-router-dom";
 
 import { SiteLayout } from "../components/layout/SiteLayout";
 import { Home } from "../pages/Home/Home";
-import { SimplePage } from "../pages/SimplePage";
 import { Product } from "../pages/Product/Product";
+import { SimplePage } from "../pages/SimplePage";
+
 export const router = createBrowserRouter([
   {
     element: <SiteLayout />,
@@ -15,13 +15,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/product",
-        element: (
-          <SimplePage
-            eyebrow="THE PLATFORM"
-            title="Licensing infrastructure, built for software teams."
-            description="A single place to issue, verify and manage the permissions behind your software."
-          />
-        )
+        element: <Product />
       },
       {
         path: "/pricing",
@@ -66,4 +60,3 @@ export const router = createBrowserRouter([
     ]
   }
 ]);
-
