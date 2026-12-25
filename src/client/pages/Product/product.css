@@ -1,0 +1,7 @@
+.lead{font-size:22px;max-width:620px}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px}
+.flow li{background:var(--ink);color:#fff;padding:28px}
+.flow li::after{content:"";display:block;height:6px;margin-top:20px;background:var(--orange)}
+.concept{border:2px dashed var(--ink);padding:24px;overflow-x:auto}
+.concept table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.concept th,.concept td{padding:14px 12px;border-bottom:1px solid var(--line)}
