@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { SiteLayout } from "../components/layout/SiteLayout";
 import { Home } from "../pages/Home/Home";
 import { Product } from "../pages/Product/Product";
+import { Pricing } from "../pages/Pricing/Pricing";
 import { SimplePage } from "../pages/SimplePage";
 
 export const router = createBrowserRouter([
@@ -19,13 +20,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/pricing",
-        element: (
-          <SimplePage
-            eyebrow="PRICING"
-            title="Straightforward plans for software at every stage."
-            description="Developer-first licensing infrastructure. Pricing details will be published before public launch."
-          />
-        )
+        element: <Pricing />
       },
       {
         path: "/about",
