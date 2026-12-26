@@ -2203,3 +2203,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Docs has its own sidebar, so hide the site header and footer */
+body:has(.docs-shell) .nav,
+body:has(.docs-shell) .footer{display:none}
+
+.docs-lead{font-size:1.15em}
+.docs-section-heading{margin:0 0 20px}
+.docs-section-meta{display:flex;gap:10px;align-items:center;font-size:12px;text-transform:uppercase}
+.docs-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.docs-feature-grid,.docs-concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.docs-feature,.docs-concept{border:1px solid var(--line);padding:18px;background:#fff}
+.docs-feature-index,.docs-concept-label,.docs-architecture-index{font-size:12px;font-weight:600;color:var(--orange)}
+.docs-architecture-role{font-size:13px;opacity:.7}
+.docs-steps{display:grid;gap:12px;margin:24px 0}
+.docs-step{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.docs-step-number{font-weight:600;color:var(--orange)}
+.docs-callout-label{font-size:12px;font-weight:600;color:var(--orange)}
+.docs-callout-body{flex:1}
+.docs-mobile-brand-divider{width:1px;height:18px;background:var(--line)}
