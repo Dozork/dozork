@@ -168,11 +168,15 @@ function DocsCode({
   language = "text",
   filename,
   children,
+  code,
 }: {
   language?: string;
   filename?: string;
-  children: string;
+  children?: string;
+  code?: string;
 }) {
+  const source = (children ?? code ?? "").trim();
+
   return (
     <div className="docs-code">
       <div className="docs-code-header">
@@ -180,7 +184,7 @@ function DocsCode({
         <span className="docs-code-language">{language}</span>
       </div>
       <pre>
-        <code>{children.trim()}</code>
+        <code>{source}</code>
       </pre>
     </div>
   );
