@@ -1,4 +1,4 @@
-PRAGMA foreign_keys = ON;
+
 
 -- =====================================================
 -- PROJECTS
@@ -257,4 +257,4 @@ CREATE INDEX idx_audit_project_created
 ON audit_logs(project_id, created_at);
 
 CREATE INDEX idx_audit_resource
-ON audit_logs(resource_type, resource_id); the 
+ON audit_logs(resource_type, resource_id); 
