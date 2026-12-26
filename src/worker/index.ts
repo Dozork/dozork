@@ -1,21 +1,13 @@
 
-interface Env {
-  ASSETS: Fetcher;
-}
+import app from "./app";
+import type { Env } from "./types";
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/api/health") {
-      return Response.json({
-        status: "ok",
-        service: "dozork",
-        timestamp: new Date().toISOString()
-      });
-    }
-
-    return env.ASSETS.fetch(request);
-  }
+  fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext
+  ): Promise<Response> {
+    return app.fetch(request, env, ctx);
+  },
 } satisfies ExportedHandler<Env>;
-
