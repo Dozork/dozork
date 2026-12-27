@@ -6,6 +6,7 @@ export interface Env {
   // Better Auth
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
+  AUTH_SCHEMA_SETUP_TOKEN?: string;
 
   // OAuth credentials
   GOOGLE_CLIENT_ID?: string;
