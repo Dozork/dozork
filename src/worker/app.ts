@@ -1,7 +1,20 @@
 import { Hono } from "hono";
+import { getMigrations } from "better-auth/db/migration";
+import { createAuth } from "./auth";
 import type { Env } from "./types";
 
 const app = new Hono<{ Bindings: Env }>();
+
+function constantTimeEqual(left: string, right: string): boolean {
+  let mismatch = left.length ^ right.length;
+  const length = Math.max(left.length, right.length);
+
+  for (let i = 0; i < length; i++) {
+    mismatch |= (left.charCodeAt(i) || 0) ^ (right.charCodeAt(i) || 0);
+  }
+
+  return mismatch === 0;
+}
 
 // Health check
 app.get("/api/health", (c) => {
@@ -10,6 +23,47 @@ app.get("/api/health", (c) => {
     service: "dozork",
     timestamp: new Date().toISOString(),
   });
+});
+
+// Protected, read-only Better Auth schema inspection
+app.post("/api/internal/auth-schema-preview", async (c) => {
+  const setupToken = c.env.AUTH_SCHEMA_SETUP_TOKEN;
+
+  if (!setupToken) {
+    return c.json({ error: "Not found." }, 404);
+  }
+
+  const authorization = c.req.header("Authorization") || "";
+  const expectedAuthorization = `Bearer ${setupToken}`;
+
+  if (!constantTimeEqual(authorization, expectedAuthorization)) {
+    return c.json({ error: "Unauthorized." }, 401);
+  }
+
+  try {
+    const auth = createAuth(c.env);
+
+    const { toBeCreated, toBeAdded } = await getMigrations(auth.options);
+
+    return c.json({
+      status: "inspection_complete",
+      changes: {
+        tablesToCreate: toBeCreated.map((item) => item.table),
+        tablesWithColumnsToAdd: toBeAdded.map((item) => item.table),
+      },
+      migrationApplied: false,
+      message: "Inspection only. No database changes were applied.",
+    });
+  } catch (error) {
+    console.error("[Dozork] Auth schema inspection failed:", error);
+
+    return c.json(
+      {
+        error: "Schema inspection failed. Check Worker logs.",
+      },
+      500
+    );
+  }
 });
 
 // API fallback and frontend asset handling
@@ -47,3 +101,4 @@ app.onError((error, c) => {
 });
 
 export default app;
+
