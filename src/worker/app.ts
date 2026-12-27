@@ -1,9 +1,20 @@
+import { cors } from "hono/cors";
 import { Hono } from "hono";
 import { getMigrations } from "better-auth/db/migration";
 import { createAuth } from "./auth";
 import type { Env } from "./types";
 
 const app = new Hono<{ Bindings: Env }>();
+
+app.use(
+  "/api/internal/auth-schema-preview",
+  cors({
+    origin: "https://hoppscotch.io",
+    allowMethods: ["POST", "OPTIONS"],
+    allowHeaders: ["Authorization", "Content-Type"],
+    maxAge: 600,
+  })
+);
 
 function constantTimeEqual(left: string, right: string): boolean {
   let mismatch = left.length ^ right.length;
