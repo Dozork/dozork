@@ -38,13 +38,13 @@ app.get("/api/health", (c) => {
 
 // Protected, read-only Better Auth schema inspection
 app.post("/api/internal/auth-schema-preview", async (c) => {
-  const setupToken = c.env.AUTH_SCHEMA_SETUP_TOKEN;
+  const setupToken = c.env.AUTH_SCHEMA_SETUP_TOKEN?.trim();
 
   if (!setupToken) {
     return c.json({ error: "Not found." }, 404);
   }
 
-  const authorization = c.req.header("Authorization") || "";
+  const authorization = (c.req.header("Authorization") || "").trim();
   const expectedAuthorization = `Bearer ${setupToken}`;
 
   if (!constantTimeEqual(authorization, expectedAuthorization)) {
