@@ -44,8 +44,13 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
     return c.json({ error: "Not found." }, 404);
   }
 
-  const authorization = (c.req.header("Authorization") || "").trim();
-  const expectedAuthorization = `Bearer ${setupToken}`;
+  const authorization = c.req.header("Authorization") || "";
+  const bearerMatch = authorization.match(/^Bearer\s+(.+)$/i);
+  const suppliedToken = bearerMatch?.[1]?.trim() || "";
+
+if (!constantTimeEqual(suppliedToken, setupToken)) {
+  return c.json({ error: "Unauthorized." }, 401);
+}
 
   if (!constantTimeEqual(authorization, expectedAuthorization)) {
     return c.json({ error: "Unauthorized." }, 401);
