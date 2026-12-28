@@ -1,5 +1,4 @@
 import "./how-it-works.css";
-import { Link } from "react-router-dom";
 
 const sections = [
   ["01", "Overview", "overview"],
