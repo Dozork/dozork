@@ -1,0 +1,86 @@
+
+name: Dozork D1 Migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Inspect pending migrations or apply them"
+        required: true
+        type: choice
+        options:
+          - list
+          - apply
+        default: list
+      confirmation:
+        description: "For apply, enter APPLY_PENDING_MIGRATIONS"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dozork-d1-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrations:
+    name: Inspect or apply D1 migrations
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install project dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Verify Cloudflare credentials
+        shell: bash
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is missing."
+            exit 1
+          fi
+
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID is missing."
+            exit 1
+          fi
+
+      - name: Require explicit migration confirmation
+        if: inputs.operation == 'apply'
+        shell: bash
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if [ "$CONFIRMATION" != "APPLY_PENDING_MIGRATIONS" ]; then
+            echo "::error::Confirmation phrase does not match."
+            exit 1
+          fi
+
+      - name: List pending remote migrations
+        if: inputs.operation == 'list'
+        run: npx wrangler d1 migrations list dozork-db --remote
+
+      - name: Apply pending remote migrations
+        if: inputs.operation == 'apply' && inputs.confirmation == 'APPLY_PENDING_MIGRATIONS'
+        run: npx wrangler d1 migrations apply dozork-db --remote
+
+      - name: Verify migration history after application
+        if: inputs.operation == 'apply' && inputs.confirmation == 'APPLY_PENDING_MIGRATIONS'
+        run: npx wrangler d1 migrations list dozork-db --remote
+        
