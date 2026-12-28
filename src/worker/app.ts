@@ -48,8 +48,19 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
   const authorization = c.req.header("Authorization") || "";
   const bearerMatch = authorization.match(/^Bearer\s+(.+)$/i);
   const suppliedToken = bearerMatch?.[1]?.trim() || "";
+  const tokenMatches = constantTimeEqual(suppliedToken, setupToken);
 
-  if (!constantTimeEqual(suppliedToken, setupToken)) {
+// Temporary diagnostics. Never log token values.
+  console.warn("[Dozork] Auth schema token diagnostics", {
+    secretConfigured: Boolean(c.env.AUTH_SCHEMA_SETUP_TOKEN),
+    bearerHeaderPresent: Boolean(authorization),
+    bearerHeaderParsed: Boolean(bearerMatch),
+    suppliedTokenLength: suppliedToken.length,
+    configuredTokenLength: setupToken.length,
+    tokensMatch: tokenMatches,
+  });
+
+if (!tokenMatches) {
     return c.json({ error: "Unauthorized." }, 401);
   }
 
