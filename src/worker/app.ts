@@ -61,9 +61,7 @@ app.get("/api/health", (c) => {
       timestamp: new Date().toISOString(),
     },
     200,
-    {
-      "Cache-Control": "no-store",
-    }
+    { "Cache-Control": "no-store" }
   );
 });
 
@@ -85,16 +83,23 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
 
   let stage:
     | "auth_initialization"
-    | "schema_inspection" = "auth_initialization";
+    | "schema_inspection"
+    | "sql_compilation" = "auth_initialization";
 
   try {
     const auth = createAuth(c.env);
 
     stage = "schema_inspection";
 
-    const { toBeCreated, toBeAdded } = await getMigrations(
-      auth.options
-    );
+    const {
+      toBeCreated,
+      toBeAdded,
+      compileMigrations,
+    } = await getMigrations(auth.options);
+
+    stage = "sql_compilation";
+
+    const migrationSql = await compileMigrations();
 
     return c.json(
       {
@@ -105,23 +110,20 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
             (item) => item.table
           ),
         },
+        migrationSql,
         migrationApplied: false,
         message:
-          "Inspection only. No database changes were applied.",
+          "SQL generated for review only. No database changes were applied.",
       },
       200,
-      {
-        "Cache-Control": "no-store",
-      }
+      { "Cache-Control": "no-store" }
     );
   } catch (error) {
     const errorName =
       error instanceof Error ? error.name : "UnknownError";
 
     const errorMessage =
-      error instanceof Error
-        ? error.message
-        : String(error);
+      error instanceof Error ? error.message : String(error);
 
     const safeMessage = redactEnvironmentValues(
       errorMessage,
@@ -145,9 +147,7 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
         migrationApplied: false,
       },
       500,
-      {
-        "Cache-Control": "no-store",
-      }
+      { "Cache-Control": "no-store" }
     );
   }
 });
