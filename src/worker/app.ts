@@ -20,7 +20,7 @@ app.get("/api/health", (c) => {
 
 // Better Auth handler
 app.all("/api/auth/*", (c) => {
-  const auth = createAuth(c.env);
+  const auth = createAuth(c.env, c.executionCtx);
   return auth.handler(c.req.raw);
 });
 
