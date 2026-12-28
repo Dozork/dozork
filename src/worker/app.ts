@@ -1,3 +1,4 @@
+
 import { cors } from "hono/cors";
 import { Hono } from "hono";
 import { getMigrations } from "better-auth/db/migration";
@@ -48,17 +49,12 @@ app.post("/api/internal/auth-schema-preview", async (c) => {
   const bearerMatch = authorization.match(/^Bearer\s+(.+)$/i);
   const suppliedToken = bearerMatch?.[1]?.trim() || "";
 
-if (!constantTimeEqual(suppliedToken, setupToken)) {
-  return c.json({ error: "Unauthorized." }, 401);
-}
-
-  if (!constantTimeEqual(authorization, expectedAuthorization)) {
+  if (!constantTimeEqual(suppliedToken, setupToken)) {
     return c.json({ error: "Unauthorized." }, 401);
   }
 
   try {
     const auth = createAuth(c.env);
-
     const { toBeCreated, toBeAdded } = await getMigrations(auth.options);
 
     return c.json({
@@ -117,4 +113,3 @@ app.onError((error, c) => {
 });
 
 export default app;
-
