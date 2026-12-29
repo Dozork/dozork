@@ -92,8 +92,8 @@ export function ResetPassword() {
                 Your password has been changed successfully. You can now sign
                 in using your new password.
               </p>
-              <Link to="/login" className="reset-submit">
-                Continue to sign in
+              <Link to="/" className="reset-submit">
+               Back to Dozork
               </Link>
             </>
           ) : (
