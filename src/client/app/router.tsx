@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router-dom";
 
 import { SiteLayout } from "../components/layout/SiteLayout";
@@ -8,8 +7,13 @@ import { Pricing } from "../pages/Pricing/Pricing";
 import { HowItWorks } from "../pages/HowItWorks/HowItWorks";
 import About from "../pages/About/About";
 import Documentation from "../pages/Documentation/Documentation";
+import { ResetPassword } from "../pages/ResetPassword/ResetPassword";
 
 export const router = createBrowserRouter([
+  {
+    path: "/reset-password",
+    element: <ResetPassword />,
+  },
   {
     element: <SiteLayout />,
     children: [
