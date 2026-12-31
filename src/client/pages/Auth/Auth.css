@@ -361,3 +361,25 @@
     color: #c5beb3;
   }
 }
+
+.auth-forgot-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d96e32;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.auth-forgot-button:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-forgot-button {
+    color: #f08a50;
+  }
+}
