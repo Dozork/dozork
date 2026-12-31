@@ -1,3 +1,5 @@
+
+import { Link } from "react-router-dom";
 import "./product.css";
 import { UnlockDemo } from "./UnlockDemo";
 
@@ -21,8 +23,19 @@ export function Product() {
       <section className="section orange" style={{ textAlign: "center" }}>
         <div className="wrap">
           <h1>Licensing, so you can get back to your product.</h1>
-          <p className="lead" style={{ marginInline: "auto" }}>Dozork is developer-focused infrastructure for issuing, verifying and managing software licenses.</p>
-          <p><strong>In development.</strong> The capabilities on this page are planned for version 1 and are not available yet.</p>
+          <p className="lead" style={{ marginInline: "auto" }}>
+            Dozork is developer-focused infrastructure for issuing, verifying and managing software licenses.
+          </p>
+          <p>
+            <strong>In development.</strong> The capabilities on this page are planned for version 1 and are not available yet.
+          </p>
+
+          <div className="product-cta-actions">
+            <Link className="button" to="/signup">
+              Get started <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
           <UnlockDemo />
         </div>
       </section>
@@ -45,7 +58,10 @@ export function Product() {
           <h2>How a license will move through Dozork</h2>
           <ol className="flow">
             {flow.map(([title, text]) => (
-              <li key={title}><h3>{title}</h3><p>{text}</p></li>
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
           </ol>
         </div>
@@ -56,7 +72,10 @@ export function Product() {
           <h2>What version 1 is planned to handle</h2>
           <div>
             {capabilities.map(([title, text]) => (
-              <div className="row" key={title}><h3>{title}</h3><p>{text}</p></div>
+              <div className="row" key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -66,7 +85,9 @@ export function Product() {
         <div className="wrap split">
           <div>
             <h2>Built to fit into your code</h2>
-            <p>The plan is an HTTP API with documentation and one public npm SDK, backed by authentication, request validation, rate limiting and audit logs.</p>
+            <p>
+              The plan is an HTTP API with documentation and one public npm SDK, backed by authentication, request validation, rate limiting and audit logs.
+            </p>
             <p>This request and response are a proposed design and may change.</p>
           </div>
           <pre>{`POST /v1/licenses/verify
@@ -91,7 +112,14 @@ export function Product() {
           <p>A design concept with sample data, not a working dashboard.</p>
           <div className="concept">
             <table>
-              <thead><tr><th>License</th><th>Customer</th><th>Devices</th><th>Status</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>License</th>
+                  <th>Customer</th>
+                  <th>Devices</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
               <tbody>
                 <tr><td>dz_123456</td><td>Sample customer A</td><td>1 of 3</td><td>Active</td></tr>
                 <tr><td>dz_234567</td><td>Sample customer B</td><td>2 of 2</td><td>Active</td></tr>
@@ -116,14 +144,23 @@ export function Product() {
       <section className="section">
         <div className="wrap split">
           <h2>Not in the first version</h2>
-          <p>Payment processing, automatic renewals, advanced analytics, team management, passkeys and two-factor authentication are outside the initial scope. Offline verification is not confirmed.</p>
+          <p>
+            Payment processing, automatic renewals, advanced analytics, team management, passkeys and two-factor authentication are outside the initial scope. Offline verification is not confirmed.
+          </p>
         </div>
       </section>
 
       <section className="section orange">
         <div className="wrap">
           <h2>Selling software? Tell us what you need.</h2>
-          <a className="button" href="mailto:hello@dozork.com">Email us</a>
+          <div className="product-cta-actions">
+            <Link className="button" to="/signup">
+              Get started <span aria-hidden="true">↗</span>
+            </Link>
+            <a className="button product-contact-button" href="mailto:hello@dozork.com">
+              Email us
+            </a>
+          </div>
         </div>
       </section>
     </>
