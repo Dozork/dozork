@@ -16,3 +16,47 @@
 @keyframes ok-text{0%{opacity:0}18%{opacity:1}72%,100%{opacity:0}}
 @keyframes off-text{0%{opacity:0}78%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.unlock *{animation:none!important}}
+
+.product-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 26px 0;
+}
+
+.product-cta-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.product-cta-actions .button:hover {
+  transform: translateY(-2px);
+}
+
+.product-contact-button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.product-contact-button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .product-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .product-cta-actions .button {
+    width: 100%;
+  }
+}
