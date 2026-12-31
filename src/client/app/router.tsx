@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router-dom";
 
 import { SiteLayout } from "../components/layout/SiteLayout";
@@ -10,6 +9,8 @@ import About from "../pages/About/About";
 import Documentation from "../pages/Documentation/Documentation";
 import { ResetPassword } from "../pages/ResetPassword/ResetPassword";
 import { AuthPage } from "../pages/Auth/Auth";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { Dashboard } from "../pages/Dashboard/Dashboard";
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,15 @@ export const router = createBrowserRouter([
   {
     path: "/reset-password",
     element: <ResetPassword />,
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "/dashboard",
+        element: <Dashboard />,
+      },
+    ],
   },
   {
     element: <SiteLayout />,
