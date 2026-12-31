@@ -36,7 +36,7 @@ type AuthContextValue = {
   user: AuthUser | null;
   session: AuthSession | null;
   status: AuthStatus;
-  refreshSession: () => Promise<void>;
+  refreshSession: () => Promise<boolean>;
   signOut: () => Promise<void>;
 };
 
@@ -49,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
 
-  const refreshSession = useCallback(async () => {
+  const refreshSession = useCallback(async (): Promise<boolean> => {
     setStatus("loading");
 
     try {
@@ -69,18 +69,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
         setSession(null);
         setStatus("unauthenticated");
-        return;
+        return false;
       }
 
       setUser(data.user);
       setSession(data.session);
       setStatus("authenticated");
+      return true;
     } catch (error) {
       console.error("[Dozork Auth] Session check failed:", error);
 
       setUser(null);
       setSession(null);
       setStatus("error");
+      return false;
     }
   }, []);
 
