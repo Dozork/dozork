@@ -115,15 +115,16 @@ summary {
 .nav-bar {
   display: flex;
   align-items: center;
-  min-height: 72px;
-  gap: 32px;
+  min-height: 76px;
+  gap: 30px;
 }
 
 .desktop-nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
-  font-size: 16px;
+  gap: 27px;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 .nav a {
@@ -157,6 +158,56 @@ summary {
   object-position: left center;
 }
 
+/* Desktop account actions */
+
+.nav-account-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav-account-actions .nav-login {
+  color: #F9F5EF;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.nav-account-actions .nav-login:hover {
+  color: var(--orange);
+}
+
+.nav-account-actions .nav-get-started {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 18px;
+  background: var(--orange);
+  color: var(--ink);
+  border: 1px solid var(--orange);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+.nav-account-actions .nav-get-started:hover {
+  background: transparent;
+  color: var(--orange);
+}
+
+.nav-get-started span,
+.mobile-menu-get-started span {
+  font-size: 17px;
+  line-height: 1;
+}
+
 /* Mobile menu controls */
 
 .mobile-menu-toggle {
@@ -165,6 +216,18 @@ summary {
 
 .mobile-menu {
   display: none;
+}
+
+.mobile-menu-account-actions {
+  display: none;
+}
+
+/* Keyboard accessibility */
+
+.nav a:focus-visible,
+.mobile-menu-toggle:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
 }
 
 /* Footer */
@@ -241,6 +304,31 @@ summary {
   100% { opacity: 0; }
 }
 
+/* Medium screens */
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav-bar {
+    gap: 18px;
+  }
+
+  .desktop-nav-links {
+    gap: 17px;
+    font-size: 14px;
+  }
+
+  .nav-account-actions {
+    gap: 13px;
+  }
+
+  .nav-account-actions .nav-get-started {
+    padding: 0 13px;
+  }
+
+  .nav .logo img {
+    width: 100px;
+  }
+}
+
 /* Mobile layout */
 
 @media (max-width: 760px) {
@@ -259,7 +347,8 @@ summary {
     max-height: 30px;
   }
 
-  .desktop-nav-links {
+  .desktop-nav-links,
+  .nav-account-actions {
     display: none;
   }
 
@@ -342,6 +431,40 @@ summary {
 
   .mobile-menu-links a:hover {
     color: var(--orange);
+  }
+
+  /* Mobile account actions */
+
+  .mobile-menu-account-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 12px;
+    max-width: 1120px;
+    margin: 30px auto 0;
+  }
+
+  .mobile-menu-account-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .mobile-menu-account-actions .mobile-menu-login {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .mobile-menu-account-actions .mobile-menu-get-started {
+    border: 1px solid var(--orange);
+    background: var(--orange);
+    color: var(--ink);
   }
 
   /* Compact mobile footer */
