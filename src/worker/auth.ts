@@ -61,7 +61,7 @@ export function createAuth(env: Env, ctx: ExecutionContext) {
 
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: true,
+      requireEmailVerification: false,
       revokeSessionsOnPasswordReset: true,
       resetPasswordTokenExpiresIn: 3600,
 
