@@ -51,10 +51,24 @@ export function SiteLayout() {
               <NavLink to="/about">About</NavLink>
             </div>
 
+            <div className="nav-account-actions">
+              <Link className="nav-login" to="/login">
+                Log in
+              </Link>
+              <Link className="nav-get-started" to="/signup">
+                Get started
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+
             <button
               className={`mobile-menu-toggle ${menuOpen ? "is-open" : ""}`}
               type="button"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={
+                menuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMenuOpen((open) => !open)}
@@ -65,10 +79,7 @@ export function SiteLayout() {
           </nav>
 
           {menuOpen && (
-            <div
-              className="mobile-menu"
-              id="mobile-navigation"
-            >
+            <div className="mobile-menu" id="mobile-navigation">
               <div className="mobile-menu-links">
                 <NavLink to="/product">Product</NavLink>
                 <NavLink to="/pricing">Pricing</NavLink>
@@ -77,7 +88,18 @@ export function SiteLayout() {
                 <NavLink to="/about">About</NavLink>
               </div>
 
-              {/* Future account actions: Log in and Get started */}
+              <div className="mobile-menu-account-actions">
+                <Link className="mobile-menu-login" to="/login">
+                  Log in
+                </Link>
+                <Link
+                  className="mobile-menu-get-started"
+                  to="/signup"
+                >
+                  Get started
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
